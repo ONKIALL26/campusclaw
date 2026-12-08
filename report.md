@@ -4,7 +4,7 @@
 - **仓库** [GitHub 私有仓库](https://github.com/ONKIALL26/campusclaw)
 - **演示录屏** 待公网与授权模型验收后录制，网盘地址待补
 - **组内计划分工** 侯爵负责规约与验收场景，裴志远负责开发和部署，常何小丫负责验收。最终个人贡献以实际提交、评审和试用记录为准。
-- **公网地址** 待部署环境确认
+- **公网地址** [CampusClaw 教师和学生登录入口](https://web-campusclaw-acceptance.staxa.app/)。教师登录名为 `acceptance-teacher`，密码单独交付。部署与公网验收结果见[操作记录](reports/hosted.md)。
 
 ## 1 一句话介绍
 
@@ -24,7 +24,7 @@ CampusClaw 帮助班级教师发布讲义、布置作业并复核评分，让学
 
 ## 5 门禁与演示
 
-验证命令依次为 `make check` 和 `make check-security`。本地先红后绿记录见 `reports/gate-red-green.md`。使用 `make compose-test` 在 Docker 环境验收启动和持久化。MySQL/Qdrant 原生验证和本地 HTTP 验收见 `reports/verification.md`。本地演示走讲义引用、异步批改、教师复核和错题复习。真实模型、公网地址、远程门禁、网盘录屏及真人试用仍待真实材料。
+验证命令依次为 `make check` 和 `make check-security`。本地先红后绿记录见 `reports/gate-red-green.md`。使用 `make compose-test` 在 Docker 环境验收启动和持久化。MySQL/Qdrant 原生验证和本地 HTTP 验收见 `reports/verification.md`。本地演示走讲义引用、异步批改、教师复核和错题复习。公网教师登录、班级隔离、讲义检索、真实模型答疑、自动批改、教师复核、错题复习和告警均已实测。重启后保留讲义及批改记录。远程门禁、网盘录屏及真人试用仍待补充。
 
 ## 6 复盘
 
