@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -126,7 +127,16 @@ type modelMessage struct {
 }
 
 func (a *app) modelRequest(ctx context.Context, messages []modelMessage, stream bool) (*http.Response, error) {
-	data, err := json.Marshal(map[string]any{"model": a.cfg.modelName, "messages": messages, "stream": stream, "temperature": 0.2})
+	payload := map[string]any{"model": a.cfg.modelName, "messages": messages, "stream": stream, "temperature": 0.2}
+	if a.cfg.modelURL == "https://api.siliconflow.cn/v1" && a.cfg.modelName == "Qwen/Qwen3.5-4B" {
+		// Both classroom tasks expect short replies within the HTTP request deadline.
+		payload["enable_thinking"] = false
+		payload["max_tokens"] = 512
+		if !stream {
+			payload["response_format"] = map[string]string{"type": "json_object"}
+		}
+	}
+	data, err := json.Marshal(payload)
 	if err != nil {
 		return nil, errModel
 	}
@@ -138,9 +148,11 @@ func (a *app) modelRequest(ctx context.Context, messages []modelMessage, stream 
 	req.Header.Set("Authorization", "Bearer "+a.cfg.modelKey)
 	resp, err := a.client.Do(req)
 	if err != nil {
+		log.Printf("model request failed before response (deadline=%t)", errors.Is(err, context.DeadlineExceeded))
 		return nil, errModel
 	}
 	if resp.StatusCode != 200 {
+		log.Printf("model endpoint returned HTTP %d", resp.StatusCode)
 		resp.Body.Close()
 		return nil, errModel
 	}
