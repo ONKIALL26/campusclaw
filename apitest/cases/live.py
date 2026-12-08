@@ -37,7 +37,7 @@ class API:
             data = json.dumps(body, ensure_ascii=False).encode()
         request = Request(self.base + "/api" + path, data=data, headers=headers, method=method)
         try:
-            response = opener.open(request, timeout=40)
+            response = opener.open(request, timeout=90 if path == "/ask" else 40)
         except HTTPError as error:
             response = error
         with response:
@@ -119,7 +119,7 @@ def main():
     assert job["id"] == repeated["id"]
     other.call("/jobs/" + job["id"], code=404)
     states = [job["state"]]
-    deadline = time.monotonic() + (90 if args.hosted else 15)
+    deadline = time.monotonic() + (210 if args.hosted else 15)
     while time.monotonic() < deadline:
         state = student.call("/jobs/" + job["id"])["state"]
         if states[-1] != state:

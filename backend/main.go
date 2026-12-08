@@ -102,7 +102,7 @@ func main() {
 		log.Fatal("expected app, hosted, mcp, health or add-user")
 	}
 	server := &http.Server{Addr: cfg.addr, Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second,
-		WriteTimeout: 55 * time.Second, IdleTimeout: 75 * time.Second, MaxHeaderBytes: 16 << 10}
+		WriteTimeout: 90 * time.Second, IdleTimeout: 75 * time.Second, MaxHeaderBytes: 16 << 10}
 	go func() {
 		<-ctx.Done()
 		shutdown, cancel := context.WithTimeout(context.Background(), 8*time.Second)

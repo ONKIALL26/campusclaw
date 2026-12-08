@@ -325,7 +325,7 @@ func (a *app) claim(ctx context.Context) (gradingTask, error) {
 	item.lease = newID()
 	item.Attempts++
 	res, err := a.db.ExecContext(ctx, `UPDATE jobs SET state='running',attempts=attempts+1,lease=?,lease_until=?
-		WHERE id=? AND ((state='pending' AND available<=?) OR (state='running' AND lease_until<=?))`, item.lease, now+65, item.ID, now, now)
+		WHERE id=? AND ((state='pending' AND available<=?) OR (state='running' AND lease_until<=?))`, item.lease, now+100, item.ID, now, now)
 	if err != nil {
 		return item, err
 	}

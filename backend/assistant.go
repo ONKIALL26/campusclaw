@@ -146,7 +146,10 @@ func (a *app) modelRequest(ctx context.Context, messages []modelMessage, stream 
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+a.cfg.modelKey)
-	resp, err := a.client.Do(req)
+	// Generation can outlast the timeout for ordinary requests to local services.
+	client := *a.client
+	client.Timeout = 60 * time.Second
+	resp, err := client.Do(req)
 	if err != nil {
 		log.Printf("model request failed before response (deadline=%t)", errors.Is(err, context.DeadlineExceeded))
 		return nil, errModel
