@@ -1,0 +1,302 @@
+[
+  {
+    "requests_per_endpoint": 180,
+    "workers": 1,
+    "other_class_notes": 30000,
+    "max_indexed_search_p95_ms": 300,
+    "baseline": {
+      "query_plan": [
+        "SCAN n",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 226.08,
+          "p95_ms": 5.07,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 180.42,
+          "p95_ms": 6.74,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 491.4,
+          "p95_ms": 2.22,
+          "error_pct": 0.0
+        }
+      }
+    },
+    "indexed": {
+      "query_plan": [
+        "SEARCH n USING COVERING INDEX notes_class_created (class_id=?)",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 472.12,
+          "p95_ms": 2.56,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 181.18,
+          "p95_ms": 6.44,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 478.76,
+          "p95_ms": 2.7,
+          "error_pct": 0.0
+        }
+      }
+    }
+  },
+  {
+    "requests_per_endpoint": 180,
+    "workers": 4,
+    "other_class_notes": 30000,
+    "max_indexed_search_p95_ms": 300,
+    "baseline": {
+      "query_plan": [
+        "SCAN n",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 236.89,
+          "p95_ms": 28.4,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 188.13,
+          "p95_ms": 30.82,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 560.85,
+          "p95_ms": 10.63,
+          "error_pct": 0.0
+        }
+      }
+    },
+    "indexed": {
+      "query_plan": [
+        "SEARCH n USING COVERING INDEX notes_class_created (class_id=?)",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 518.56,
+          "p95_ms": 11.96,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 190.01,
+          "p95_ms": 32.18,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 529.01,
+          "p95_ms": 10.87,
+          "error_pct": 0.0
+        }
+      }
+    }
+  },
+  {
+    "requests_per_endpoint": 180,
+    "workers": 8,
+    "other_class_notes": 30000,
+    "max_indexed_search_p95_ms": 300,
+    "baseline": {
+      "query_plan": [
+        "SCAN n",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 230.99,
+          "p95_ms": 61.58,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 188.79,
+          "p95_ms": 71.87,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 555.89,
+          "p95_ms": 26.83,
+          "error_pct": 0.0
+        }
+      }
+    },
+    "indexed": {
+      "query_plan": [
+        "SEARCH n USING COVERING INDEX notes_class_created (class_id=?)",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 496.21,
+          "p95_ms": 31.76,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 190.77,
+          "p95_ms": 72.52,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 546.08,
+          "p95_ms": 26.13,
+          "error_pct": 0.0
+        }
+      }
+    }
+  },
+  {
+    "requests_per_endpoint": 180,
+    "workers": 16,
+    "other_class_notes": 30000,
+    "max_indexed_search_p95_ms": 300,
+    "baseline": {
+      "query_plan": [
+        "SCAN n",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 233.9,
+          "p95_ms": 142.46,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 191.22,
+          "p95_ms": 139.8,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 552.49,
+          "p95_ms": 55.64,
+          "error_pct": 0.0
+        }
+      }
+    },
+    "indexed": {
+      "query_plan": [
+        "SEARCH n USING COVERING INDEX notes_class_created (class_id=?)",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 519.17,
+          "p95_ms": 59.99,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 189.55,
+          "p95_ms": 145.6,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 546.94,
+          "p95_ms": 52.32,
+          "error_pct": 0.0
+        }
+      }
+    }
+  },
+  {
+    "requests_per_endpoint": 180,
+    "workers": 32,
+    "other_class_notes": 30000,
+    "max_indexed_search_p95_ms": 300,
+    "baseline": {
+      "query_plan": [
+        "SCAN n",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 232.48,
+          "p95_ms": 239.6,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 191.43,
+          "p95_ms": 276.27,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 549.99,
+          "p95_ms": 98.81,
+          "error_pct": 0.0
+        }
+      }
+    },
+    "indexed": {
+      "query_plan": [
+        "SEARCH n USING COVERING INDEX notes_class_created (class_id=?)",
+        "SEARCH c USING INDEX sqlite_autoindex_chunks_2 (note_id=?)",
+        "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+      ],
+      "results": {
+        "search": {
+          "requests": 180,
+          "throughput_rps": 525.65,
+          "p95_ms": 113.37,
+          "error_pct": 0.0
+        },
+        "submit": {
+          "requests": 180,
+          "throughput_rps": 188.75,
+          "p95_ms": 258.33,
+          "error_pct": 0.0
+        },
+        "job_status": {
+          "requests": 180,
+          "throughput_rps": 541.09,
+          "p95_ms": 109.83,
+          "error_pct": 0.0
+        }
+      }
+    }
+  }
+]

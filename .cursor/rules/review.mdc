@@ -1,0 +1,5 @@
+---
+description: 对照 CampusClaw 规约走七类核查和验收证据
+alwaysApply: true
+---
+读取仓库根目录的 AGENTS.md 中七类核查，不把检查结果仅保留在聊天。真实评审写入 reports/，注明手段、对象、判据、结果和修改证据。

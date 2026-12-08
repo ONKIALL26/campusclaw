@@ -1,0 +1,5 @@
+schema: spec-driven
+context: |
+  CampusClaw 面向班级教学。Go 和 React，交付使用 MySQL、Qdrant、Docker Compose。
+  教师管理本班资源，学生使用本班资料并维护自己的复习记录。
+  班级和用户归属来自服务端会话，测试基线采用两个演示班级。

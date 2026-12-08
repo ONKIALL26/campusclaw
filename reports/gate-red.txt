@@ -1,0 +1,51 @@
+go vet ./backend
+mkdir -p var
+go test -count=1 -v -coverprofile=var/coverage.out ./backend
+=== RUN   TestKnowledgeAndSession
+    acceptance_test.go:91: unexpected token length: 64
+--- FAIL: TestKnowledgeAndSession (0.34s)
+=== RUN   TestConcurrentIdempotency
+    acceptance_test.go:120: unexpected token length: 64
+--- FAIL: TestConcurrentIdempotency (0.33s)
+=== RUN   TestTransactionRollsBack
+    acceptance_test.go:166: unexpected token length: 64
+--- FAIL: TestTransactionRollsBack (0.33s)
+=== RUN   TestGradeLifecycleAndTeacherPriority
+    acceptance_test.go:187: unexpected token length: 64
+--- FAIL: TestGradeLifecycleAndTeacherPriority (0.33s)
+=== RUN   TestMCPAndStreaming
+    acceptance_test.go:243: unexpected token length: 64
+--- FAIL: TestMCPAndStreaming (0.32s)
+=== RUN   TestSkillFailureAlert
+    acceptance_test.go:271: unexpected token length: 64
+--- FAIL: TestSkillFailureAlert (0.33s)
+=== RUN   TestSecurityBoundary
+    acceptance_test.go:290: unexpected token length: 64
+--- FAIL: TestSecurityBoundary (0.33s)
+=== RUN   TestNoRawTeacherRubric
+    acceptance_test.go:321: unexpected token length: 64
+--- FAIL: TestNoRawTeacherRubric (0.32s)
+=== RUN   TestMySQLQdrantIntegration
+    acceptance_test.go:336: requires dedicated disposable MySQL and Qdrant services
+--- SKIP: TestMySQLQdrantIntegration (0.00s)
+=== RUN   TestMCPFailureKeepsGrounding
+    acceptance_test.go:385: unexpected token length: 64
+--- FAIL: TestMCPFailureKeepsGrounding (0.33s)
+=== RUN   TestRetryThenManualGradePreservesSubmission
+    acceptance_test.go:405: unexpected token length: 64
+--- FAIL: TestRetryThenManualGradePreservesSubmission (0.32s)
+=== RUN   TestRetrievalEvidence
+    acceptance_test.go:488: hybrid=false hit=17/17 rank_one=17/17 excerpt_match=17/17 no_source=3/3
+    acceptance_test.go:488: hybrid=true hit=17/17 rank_one=17/17 excerpt_match=17/17 no_source=3/3
+--- PASS: TestRetrievalEvidence (0.28s)
+=== RUN   TestInterruptedModelStream
+--- PASS: TestInterruptedModelStream (0.00s)
+=== RUN   TestQueueSampling
+    acceptance_test.go:507: unexpected token length: 64
+--- FAIL: TestQueueSampling (0.32s)
+FAIL
+coverage: 19.4% of statements
+FAIL	campusclaw/backend	3.923s
+FAIL
+make: *** [Makefile:8: check] Error 1
+make check exit=2

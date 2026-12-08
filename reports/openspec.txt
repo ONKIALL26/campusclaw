@@ -1,0 +1,3 @@
+✓ change/campusclaw-classroom
+✓ spec/classroom
+Totals: 2 passed, 0 failed (2 items)

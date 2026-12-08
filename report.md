@@ -1,0 +1,31 @@
+# CampusClaw 项目报告
+
+- **项目** 面向班级教学的可追溯答疑与错题复习系统
+- **仓库** [GitHub 私有仓库](https://github.com/ONKIALL26/campusclaw)
+- **演示录屏** 待公网与授权模型验收后录制，网盘地址待补
+- **组内计划分工** 侯爵负责规约与验收场景，裴志远负责开发和部署，常何小丫负责验收。最终个人贡献以实际提交、评审和试用记录为准。
+- **公网地址** 待部署环境确认
+
+## 1 一句话介绍
+
+CampusClaw 帮助班级教师发布讲义、布置作业并复核评分，让学生能从有出处的答疑进入自己的错题复习。
+
+## 2 AI 写了什么
+
+代码与 OpenSpec 由 Codex Harness 辅助生成。其他 AI 产出包括核查规则 `AGENTS.md` 和 `.cursor/rules/review.mdc`、接口与验收用例 `backend/acceptance_test.go` 和 `apitest/cases/`、评审记录 `reports/review-01.md` 至 `reports/review-03.md`、压测脚本 `scripts/bench.py`、命令编排 `Makefile` 和部署说明 `README.md`。七类核查的问题、手段和判据均在根目录 `AGENTS.md`。
+
+## 3 审核记录
+
+三份记录依次说明启动竞态、前端依赖审计与引用弱相关，见 `reports/review-01.md`、`reports/review-02.md`、`reports/review-03.md`。本地已执行静态检查、测试和依赖审计。组员交叉审核、远程受保护分支的合入记录待实际提交时补齐。
+
+## 4 高风险三查
+
+并发投递复用同一任务，见 `reports/risk-concurrency.md`。故障注入后提交和任务一同回滚，见 `reports/risk-transaction.md`。班级和教师权限反例通过，见 `reports/risk-authz.md`。每份记录有可复跑命令。
+
+## 5 门禁与演示
+
+验证命令依次为 `make check` 和 `make check-security`。本地先红后绿记录见 `reports/gate-red-green.md`。使用 `make compose-test` 在 Docker 环境验收启动和持久化。MySQL/Qdrant 原生验证和本地 HTTP 验收见 `reports/verification.md`。本地演示走讲义引用、异步批改、教师复核和错题复习。真实模型、公网地址、远程门禁、网盘录屏及真人试用仍待真实材料。
+
+## 6 复盘
+
+讲义查询最初扫描整张表。使用面向班级和创建时间的索引后，在同一脚本和参数下缩短了检索时延。前后吞吐、P95、错误率以及提交和轮询开销见 `reports/bench.md`。本次改动只加索引，未更改数据格式。

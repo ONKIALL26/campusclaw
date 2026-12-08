@@ -1,0 +1,18 @@
+services:
+  mysql:
+    environment:
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?set MYSQL_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}"
+  app:
+    environment:
+      DEMO_MODE: "0"
+      COOKIE_SECURE: "1"
+      MCP_TOKEN: "${MCP_TOKEN:?set MCP_TOKEN}"
+      LLM_BASE_URL: "${LLM_BASE_URL:?set LLM_BASE_URL}"
+      LLM_API_KEY: "${LLM_API_KEY:?set LLM_API_KEY}"
+      LLM_MODEL: "${LLM_MODEL:?set LLM_MODEL}"
+  mcp:
+    environment:
+      DEMO_MODE: "0"
+      COOKIE_SECURE: "1"
+      MCP_TOKEN: "${MCP_TOKEN:?set MCP_TOKEN}"

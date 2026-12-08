@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: campusclaw-acceptance
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render.Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DB_DRIVER
+        value: mysql
+      - key: DB_DSN
+        sync: false
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DEMO_MODE
+        value: "0"
+      - key: MCP_TOKEN
+        generateValue: true
+      - key: ACCEPTANCE_TEACHER_PASSWORD
+        generateValue: true
+      - key: ACCEPTANCE_STUDENT_PASSWORD
+        generateValue: true
+      - key: ACCEPTANCE_B_STUDENT_PASSWORD
+        generateValue: true
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

@@ -1,0 +1,54 @@
+go vet ./backend
+mkdir -p var
+go test -count=1 -v -coverprofile=var/coverage.out ./backend
+=== RUN   TestKnowledgeAndSession
+--- PASS: TestKnowledgeAndSession (0.48s)
+=== RUN   TestConcurrentIdempotency
+--- PASS: TestConcurrentIdempotency (0.54s)
+=== RUN   TestTransactionRollsBack
+--- PASS: TestTransactionRollsBack (0.36s)
+=== RUN   TestGradeLifecycleAndTeacherPriority
+--- PASS: TestGradeLifecycleAndTeacherPriority (0.54s)
+=== RUN   TestMCPAndStreaming
+--- PASS: TestMCPAndStreaming (0.48s)
+=== RUN   TestSkillFailureAlert
+--- PASS: TestSkillFailureAlert (0.43s)
+=== RUN   TestSecurityBoundary
+--- PASS: TestSecurityBoundary (0.51s)
+=== RUN   TestNoRawTeacherRubric
+--- PASS: TestNoRawTeacherRubric (0.40s)
+=== RUN   TestMySQLQdrantIntegration
+    acceptance_test.go:336: requires dedicated disposable MySQL and Qdrant services
+--- SKIP: TestMySQLQdrantIntegration (0.00s)
+=== RUN   TestMCPFailureKeepsGrounding
+--- PASS: TestMCPFailureKeepsGrounding (0.35s)
+=== RUN   TestRetryThenManualGradePreservesSubmission
+--- PASS: TestRetryThenManualGradePreservesSubmission (0.47s)
+=== RUN   TestRetrievalEvidence
+    acceptance_test.go:488: hybrid=false hit=17/17 rank_one=17/17 excerpt_match=17/17 no_source=3/3
+    acceptance_test.go:488: hybrid=true hit=17/17 rank_one=17/17 excerpt_match=17/17 no_source=3/3
+--- PASS: TestRetrievalEvidence (0.28s)
+=== RUN   TestInterruptedModelStream
+--- PASS: TestInterruptedModelStream (0.00s)
+=== RUN   TestQueueSampling
+--- PASS: TestQueueSampling (0.45s)
+PASS
+coverage: 60.1% of statements
+ok  	campusclaw/backend	5.323s	coverage: 60.1% of statements
+python3 scripts/check_coverage.py
+Backend coverage 60.1% (minimum 55.0%).
+node /home/marquis/.cache/campusclaw-toolchain/npm/bin/npm-cli.js --prefix frontend run build
+
+> campusclaw-web@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1580 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.51 kB │ gzip:  0.35 kB
+dist/assets/index-Dts97yKc.css   17.42 kB │ gzip:  4.85 kB
+dist/assets/index-DtJTP9ne.js   230.25 kB │ gzip: 72.63 kB
+✓ built in 939ms
+make check exit=0

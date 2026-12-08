@@ -1,0 +1,22 @@
+[
+  {"question":"幂函数求导","note":"power-rule"},
+  {"question":"常数项为何导数为零","note":"power-rule"},
+  {"question":"求导时指数怎么变","note":"power-rule"},
+  {"question":"幂函数原指数要做什么","note":"power-rule"},
+  {"question":"只让指数减一遗漏了什么","note":"power-rule"},
+  {"question":"导数求和能不能逐项算","note":"power-rule"},
+  {"question":"求导系数漏乘怎样核对","note":"power-rule"},
+  {"question":"复合函数的链式法则是什么","note":"chain-rule"},
+  {"question":"外层函数求导要保留内层吗","note":"chain-rule"},
+  {"question":"何时乘以内层导数","note":"chain-rule"},
+  {"question":"遇到平方根可写成什么形式","note":"chain-rule"},
+  {"question":"如何区分内层和外层函数","note":"chain-rule"},
+  {"question":"分段函数连续需要检查什么","note":"limits"},
+  {"question":"左右极限和函数值的关系","note":"limits"},
+  {"question":"零除零可以因式分解吗","note":"limits"},
+  {"question":"有理化通常出现在什么情况下","note":"limits"},
+  {"question":"判断极限的常见做法","note":"limits"},
+  {"question":"双曲几何的平行公理","note":""},
+  {"question":"量子色动力学","note":""},
+  {"question":"曲率描述曲线方向变化","note":""}
+]

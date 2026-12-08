@@ -1,0 +1,21 @@
+go test -count=1 -v -run 'TestSecurityBoundary|TestNoRawTeacherRubric' ./backend
+=== RUN   TestSecurityBoundary
+--- PASS: TestSecurityBoundary (0.65s)
+=== RUN   TestNoRawTeacherRubric
+--- PASS: TestNoRawTeacherRubric (0.40s)
+PASS
+ok  	campusclaw/backend	1.096s
+go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./backend
+=== Symbol Results ===
+
+No vulnerabilities found.
+
+Your code is affected by 0 vulnerabilities.
+This scan also found 1 vulnerability in packages you import and 18
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
+node /home/marquis/.cache/campusclaw-toolchain/npm/bin/npm-cli.js --prefix frontend audit --audit-level=high
+found 0 vulnerabilities
+python3 scripts/scan_secrets.py
+No matching credential literals found.
