@@ -1,0 +1,4 @@
+=== RUN   TestMySQLQdrantIntegration
+--- PASS: TestMySQLQdrantIntegration (0.62s)
+PASS
+ok  	campusclaw/backend	0.661s
